@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:passportmaker.com)",
+      "WebSearch",
+      "Skill(vercel-react-best-practices)",
+      "Skill(frontend-design)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(kill %1)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill -9)",
+      "Bash(lsof -ti:3001)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} → Redirect to: %{redirect_url}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/en/)",
+      "Bash(curl -s http://localhost:3000/fr/)",
+      "Bash(curl -s http://localhost:3000/ja/)",
+      "Bash(curl -s http://localhost:3000/zh/features)",
+      "Bash(curl -s http://localhost:3000/de/pricing)"
+    ]
+  }
+}

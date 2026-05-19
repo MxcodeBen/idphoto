@@ -1,0 +1,70 @@
+export const features = [
+  {
+    id: 'ai-compliance',
+    icon: 'ShieldCheck',
+    title: 'AI Compliance Engine',
+    subtitle: 'Guaranteed acceptance',
+    description: 'Our AI automatically verifies your photo against official government guidelines for 130+ countries — head size, position, eye-line, background. Minimize rejection risk to near zero.',
+    color: 'sage',
+  },
+  {
+    id: 'background-removal',
+    icon: 'Eraser',
+    title: 'Smart Background Removal',
+    subtitle: 'Clean & professional',
+    description: 'Instantly removes cluttered or non-compliant backgrounds and replaces them with plain white, off-white, or any solid color that meets your document requirements.',
+    color: 'copper',
+  },
+  {
+    id: 'smart-resize',
+    icon: 'Crop',
+    title: 'Precision Resizing & Cropping',
+    subtitle: 'Pixel-perfect dimensions',
+    description: 'Auto-crops and resizes your photo to exact document specifications — 2×2 inches, 51×51 mm, 35×45 mm, and hundreds more. Every pixel counts.',
+    color: 'sage',
+  },
+  {
+    id: 'clothing-changer',
+    icon: 'Shirt',
+    title: 'AI Clothing Changer',
+    subtitle: 'Look your best',
+    description: 'Digitally adds professional attire that intelligently conforms to your body shape. Choose from suits, formal shirts, blouses, and more — no wardrobe panic.',
+    color: 'copper',
+  },
+  {
+    id: 'photo-enhance',
+    icon: 'Sparkles',
+    title: 'Photo Quality Enhancement',
+    subtitle: 'Studio-grade results',
+    description: 'Automatically adjusts lighting, brightness, contrast, and sharpness. Even slightly blurry or dimly-lit photos come out crisp and professional.',
+    color: 'sage',
+  },
+  {
+    id: 'face-detection',
+    icon: 'ScanFace',
+    title: 'Intelligent Face Detection',
+    subtitle: 'Perfectly centered',
+    description: 'Precisely detects and centers your face within the frame, ensuring proper proportions and head positioning for any document type worldwide.',
+    color: 'copper',
+  },
+];
+
+export const allFeatures = [
+  ...features,
+  {
+    id: 'multi-format',
+    icon: 'FileImage',
+    title: 'Multi-Format Export',
+    subtitle: 'Ready for anything',
+    description: 'Download as high-resolution JPEG or PNG. Get a single digital photo or a printable photo sheet with multiple copies — ready for any submission method.',
+    color: 'sage',
+  },
+  {
+    id: 'instant-preview',
+    icon: 'Eye',
+    title: 'Instant Preview',
+    subtitle: 'See before you buy',
+    description: 'Get a watermarked preview instantly after upload. Check compliance, positioning, and quality before committing to purchase. No surprises.',
+    color: 'copper',
+  },
+];
