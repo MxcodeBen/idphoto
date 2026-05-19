@@ -5,33 +5,42 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import App from './App';
 import './index.css';
 
+// Vite sets import.meta.env.BASE_URL at build time
+// In dev it's '/', in production (GitHub Pages) it's '/idphoto/'
+const baseUrl = import.meta.env.BASE_URL;
+const basename = baseUrl === '/' ? undefined : baseUrl.replace(/\/$/, '');
+
 // Read initial language from the static HTML (set by prerender script)
 const rootEl = document.getElementById('root');
-let initialEntries = ['/en'];
+let initialEntries = undefined;
 
 if (rootEl) {
-  const langAttr = rootEl.getAttribute('data-language');
-  const routeAttr = rootEl.getAttribute('data-route');
-
-  // Also check window.__PASSPORTMAKER__ (more reliable)
   const ppData = window.__PASSPORTMAKER__;
-  const lang = ppData?.lang || langAttr || 'en';
-  const route = ppData?.route || routeAttr || `/${lang}`;
+  const lang = ppData?.lang || rootEl.getAttribute('data-language') || 'en';
+  const route = ppData?.route || rootEl.getAttribute('data-route');
 
-  initialEntries = [route];
+  if (route) {
+    // Strip the basename to get the React Router path
+    initialEntries = basename
+      ? [route.replace(basename, '') || '/']
+      : [route];
+  } else {
+    initialEntries = [`/${lang}`];
+  }
 }
 
-// Before hydration: replace the current URL if we're on a static page
-// This ensures the SPA router picks up the correct language-prefixed path
-const currentPath = window.location.pathname;
-const targetPath = initialEntries[0];
-if (currentPath !== targetPath && currentPath !== '/') {
-  window.history.replaceState(null, '', targetPath);
+// Sync URL: on initial load from a static page, ensure the browser URL
+// matches the content (important for GitHub Pages where 404.html may redirect)
+if (initialEntries && window.location.pathname !== `${basename || ''}${initialEntries[0]}`) {
+  // Only correct if we loaded from a static page that knows the route
+  if (window.__PASSPORTMAKER__?.route) {
+    window.history.replaceState(null, '', window.__PASSPORTMAKER__.route);
+  }
 }
 
 ReactDOM.createRoot(rootEl).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <LanguageProvider>
         <App />
       </LanguageProvider>

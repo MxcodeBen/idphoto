@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "BASE_PATH=/idphoto/ vite build",
     "postbuild": "node scripts/generate-static.mjs",
     "preview": "vite preview"
   },

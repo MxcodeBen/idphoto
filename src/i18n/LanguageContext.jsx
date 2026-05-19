@@ -34,8 +34,8 @@ function getInitialLang() {
     if (dataLang && supportedLangs.includes(dataLang)) return dataLang;
   }
 
-  // Check URL path for language prefix
-  const pathMatch = window.location.pathname.match(/^\/(en|fr|es|de|ja|zh)(\/|$)/);
+  // Check URL path for language prefix (handles both /zh/... and /idphoto/zh/...)
+  const pathMatch = window.location.pathname.match(/(?:\/[^/]+)?\/(en|fr|es|de|ja|zh)(\/|$)/);
   if (pathMatch) return pathMatch[1];
 
   // Check localStorage

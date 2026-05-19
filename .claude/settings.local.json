@@ -18,7 +18,8 @@
       "Bash(curl -s http://localhost:3000/fr/)",
       "Bash(curl -s http://localhost:3000/ja/)",
       "Bash(curl -s http://localhost:3000/zh/features)",
-      "Bash(curl -s http://localhost:3000/de/pricing)"
+      "Bash(curl -s http://localhost:3000/de/pricing)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)"
     ]
   }
 }
